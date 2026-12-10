@@ -16,18 +16,17 @@ export default function Checkout({ cart, setCart }) {
     if (!form.customer_name.trim() || !form.phone.trim()) return setErr("Nama dan nomor WA wajib diisi.");
     setSending(true);
     setErr(null);
-    const { data: order, error: e1 } = await supabase
+    const orderId = crypto.randomUUID();
+    const { error: e1 } = await supabase
       .from("orders")
-      .insert({ ...form, total })
-      .select()
-      .single();
+      .insert({ id: orderId, ...form, total });
     if (e1) { setSending(false); return setErr("Gagal simpan pesanan: " + e1.message); }
     const { error: e2 } = await supabase.from("order_items").insert(
-      cart.map((x) => ({ order_id: order.id, product_id: x.id, name: x.name, qty: x.qty, price: x.price }))
+      cart.map((x) => ({ order_id: orderId, product_id: x.id, name: x.name, qty: x.qty, price: x.price }))
     );
     setSending(false);
     if (e2) return setErr("Pesanan tersimpan tapi item gagal: " + e2.message);
-    setDone(order);
+    setDone({ id: orderId, total, customer_name: form.customer_name });
     setCart([]);
   }
 
