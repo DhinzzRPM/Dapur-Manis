@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff8f0;
+  --color-cocoa: #4a2a2a;
+  --color-caramel: #c2855b;
+  --color-amber: #e8a87c;
+  --color-leaf: #7a9e7e;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-cream); color: #271816; font-family: ui-sans-serif, system-ui, "Inter", sans-serif; }
