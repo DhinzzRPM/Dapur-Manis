@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { supabase, rupiah } from "../lib/supabase.js";
+import { supabase, rupiah, supabaseReady } from "../lib/supabase.js";
 
 export default function ProdList({ add }) {
   const [items, setItems] = useState([]);
   const [err, setErr] = useState(null);
 
   useEffect(() => {
+    if (!supabaseReady) {
+      return setErr("Koneksi database belum dikonfigurasi.");
+    }
     supabase
       .from("products")
       .select("*")

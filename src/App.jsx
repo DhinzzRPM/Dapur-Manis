@@ -13,9 +13,13 @@ export default function App() {
   const go = (p) => { setPage(p); window.scrollTo(0, 0); };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setUser(s?.user ?? null));
-    return () => sub.subscription.unsubscribe();
+    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null)).catch(() => {});
+    let sub;
+    try {
+      const { data } = supabase.auth.onAuthStateChange((_e, s) => setUser(s?.user ?? null));
+      sub = data?.subscription;
+    } catch {}
+    return () => sub?.unsubscribe();
   }, []);
 
   async function logout() {
